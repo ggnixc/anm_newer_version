@@ -1,0 +1,41 @@
+capital = 706
+
+set_oob = ""
+
+recruit_character = REU_Reunion_Man
+
+FRA = {
+    if = {
+        limit = { 
+            OR = { 
+                has_dlc = "Together for Victory" 
+                has_dlc = "Man the Guns" 
+            }
+        }
+        set_autonomy = { target = REU autonomy_state = autonomy_colony }
+        else = {
+            puppet = REU
+        }
+    }
+}
+
+set_politics = {	
+	ruling_party = despotism
+	last_election = "1931.10.11"
+	election_frequency = 96
+	elections_allowed = no
+}
+
+TNO_startup_nation = yes
+
+set_popularities = {
+	despotism = 100
+}
+
+add_ideas = {
+	Pakt_Kolonialverwaltung
+}
+
+#econtype
+set_variable = { TNO_economy_type = token:Econ_Type_Corporatism }
+set_variable = { TNO_economy_subtype = token:Econ_Subtype_Colonial_Economy_Corporatism }

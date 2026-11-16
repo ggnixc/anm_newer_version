@@ -1,26 +1,41 @@
 ﻿capital = 708
 
-set_oob = "CMR_1962"
+set_oob = ""
+
+recruit_character = CMR_Comoros_Man
+
+FRA = {
+    if = {
+        limit = { 
+            OR = { 
+                has_dlc = "Together for Victory" 
+                has_dlc = "Man the Guns" 
+            }
+        }
+        set_autonomy = { target = CMR autonomy_state = autonomy_colony }
+        else = {
+            puppet = CMR
+        }
+    }
+}
 
 set_politics = {	
-	ruling_party = paternalism
-	last_election = "1933.5.17"
-	election_frequency = 60
+	ruling_party = despotism
+	last_election = "1931.10.11"
+	election_frequency = 96
 	elections_allowed = no
 }
 
 TNO_startup_nation = yes
 
 set_popularities = {
-    communist = 5
-    ultranationalism = 0
-    socialist = 0
-    progressivism = 0
-    liberalism = 10
-    liberal_conservatism = 0
-    conservatism = 40
-    paternalism = 45
-    despotism = 0
-    fascism = 0
-     
+	despotism = 100
 }
+
+add_ideas = {
+	Pakt_Kolonialverwaltung
+}
+
+#econtype
+set_variable = { TNO_economy_type = token:Econ_Type_Corporatism }
+set_variable = { TNO_economy_subtype = token:Econ_Subtype_Colonial_Economy_Corporatism }
